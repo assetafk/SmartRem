@@ -26,7 +26,7 @@ class Product(Base):
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
     price: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
     image: Mapped[str] = mapped_column(String(2048), default="", nullable=False)
-    category: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    category: Mapped[str] = mapped_column(String(128), nullable=False)
 
     cart_items: Mapped[list["CartItem"]] = relationship(
         "CartItem", back_populates="product"

@@ -31,7 +31,6 @@ def upgrade() -> None:
     )
     op.create_index("ix_products_category", "products", ["category"], unique=False)
     op.create_index("ix_products_price", "products", ["price"], unique=False)
-    op.create_index(op.f("ix_products_category"), "products", ["category"], unique=False)
 
     op.create_table(
         "users",
@@ -71,7 +70,6 @@ def downgrade() -> None:
     op.drop_table("carts")
     op.drop_index(op.f("ix_users_email"), table_name="users")
     op.drop_table("users")
-    op.drop_index(op.f("ix_products_category"), table_name="products")
     op.drop_index("ix_products_price", table_name="products")
     op.drop_index("ix_products_category", table_name="products")
     op.drop_table("products")
